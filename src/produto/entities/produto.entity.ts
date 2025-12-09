@@ -3,8 +3,10 @@ import {
   PrimaryGeneratedColumn,
   Column,
   UpdateDateColumn,
+  ManyToOne,
 } from 'typeorm';
 import { IsNotEmpty } from 'class-validator';
+import { Categoria } from '../../categoria/entities/categoria.entity';
 
 @Entity({ name: 'tb_produtos' })
 export class Produto {
@@ -27,10 +29,11 @@ export class Produto {
   @Column({ type: 'int', default: 0 })
   quantEstoque: number;
 
-  @IsNotEmpty()
-  @Column({ type: 'varchar', length: 50 })
-  categoria: string;
-
   @UpdateDateColumn({ type: 'timestamp' })
   atualizadoEm: Date;
+
+  @ManyToOne(() => Categoria, (categoria) => categoria.nome, {
+    onDelete: 'CASCADE',
+  })
+  categoria: Categoria;
 }
